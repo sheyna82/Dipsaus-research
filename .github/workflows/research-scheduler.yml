@@ -7,14 +7,14 @@ on:
     - cron: '7,17,27,37,47,57 13-22 * * 1-5'
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: research-scheduler
   cancel-in-progress: false
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -36,3 +36,32 @@ jobs:
           print("SCHEDULER_VERIFICATION",now.isoformat(),cal.to_string())
           print("PAPER_DISABLED")
           PY
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const fs=require('fs');
+            const dir='research/integrated-prospective/state';
+            if (!fs.existsSync(dir)) {core.info('No trial snapshots');return;}
+            for(const name of fs.readdirSync(dir).filter(x=>/^\d{9}\.json$/.test(x)).sort()){
+              const path=dir+'/'+name;
+              const bytes=fs.readFileSync(path);
+              try{
+                const existing=await github.rest.repos.getContent({...context.repo,path,ref:'main'});
+                if(!Buffer.from(existing.data.content,'base64').equals(bytes))throw Error('Snapshot conflict '+name);
+              }catch(e){
+                if(e.status!==404)throw e;
+                throw Error('Disabled trial attempted new state persistence');
+              }
+            }
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const path='research/integrated-prospective/verification/persistence-probe.json';
+            const payload=JSON.stringify({synthetic:true,run:context.runId});
+            let sha;
+            try {sha=(await github.rest.repos.getContent({...context.repo,path,ref:'main'})).data.sha;}
+            catch(e){if(e.status!==404)throw e;}
+            await github.rest.repos.createOrUpdateFileContents({...context.repo,path,branch:'main',sha,message:'Verify isolated research persistence',content:Buffer.from(payload).toString('base64')});
+            const read=await github.rest.repos.getContent({...context.repo,path,ref:'main'});
+            if(Buffer.from(read.data.content,'base64').toString()!==payload)throw Error('Readback mismatch');
+            core.info('RESEARCH_REMOTE_PERSISTENCE_PASS');
