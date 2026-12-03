@@ -38,6 +38,8 @@ def exit_signal(state,policy,symbol,at,reason):
 def execute_exit(state,policy,symbol,quote,fx):
     p=state["portfolios"][policy]["positions"][symbol]
     if quote["symbol"]!=symbol or datetime.fromisoformat(quote["bar_start"])<=datetime.fromisoformat(p["exit_signal"]["at"]):raise ValueError("Noncausal exit quote")
+    from research_integrated_prospective_monitor import held_sessions
+    p["capital_days"]=p["cost"]*max(1,held_sessions(p["entry_at"],quote["observed_at"]))
     close(state,policy,symbol,dict(at=quote["observed_at"],price=quote["price"],fx=fx))
     state["portfolios"][policy]["closed"][-1]["exit_quote"]=quote
     validate(state)
