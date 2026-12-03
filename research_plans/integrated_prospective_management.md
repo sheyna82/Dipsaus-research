@@ -22,3 +22,16 @@ Approved planning extension; observational only, no changes to frozen A-D decisi
 5. Record all tested variants including failures; preserve chronological holdout and prospective sample, no retrospective registration or mid-trial optimization. Compare regime subgroups descriptively until adequate samples.
 6. Report observed excursion, realized capture, capital-days, drawdown and execution shortfall; do not treat sampled extrema as executable exits.
 Use existing isolated scheduler and append-only storage; no extra paid services or orders. Implement and verify separately, do not delay baseline trial unnecessarily; mark unavailable fields and effective dates. Existing activation gates remain unchanged.
+
+
+## Whole-scanner critical review and integration gates (2026-12-03)
+Code inspection of discovery, features, runner, monitor and metrics identifies:
+- Restricted SAMPLE universe and end-of-session discovery: quantify missed coverage and latency against original scanner and independent discovery; test broader intraday discovery separately.
+- Candidate allocation currently follows iteration order: compare explicit opportunity ranking and cash/no-trade baseline, with simultaneous causal candidate sets, no future information.
+- Target and invalidation are economic reference levels, not enforced exits in current A-C: report realized loss beyond estimated risk, gap risk and target capture; test explicit manual-executable exit variants separately.
+- Historical path probability has small effective sample and is not calibrated; report uncertainty, validate calibration and incremental feature value, avoid double counting correlated inputs.
+- Daily marks may be stale; report coverage, drawdown, profit factor, expectancy, recovery duration and capital efficiency. Never present incomplete valuations as current equity.
+- Compare portfolio concentration, correlation, common factor exposure and cash retention; timestamp known earnings/macro events without hindsight. No-trade policy and portfolio constraints are separate frozen variants.
+- End-to-end funnel: universe -> discovery -> timely review -> executable proxy -> financial eligibility -> ranking -> capacity -> outcome. Record stage counts, latency, failures, false negatives and missed opportunities. Distinguish no signal from unavailable data.
+- Require ablation and out-of-sample evidence for added complexity; observational diagnostics do not become mandatory filters by default.
+- Keep original A-D rules frozen; repair implementation defects transparently before activation, version subsequent policy experiments. Compare against original scanner and independent ChatGPT research under equal opportunity and execution assumptions.
