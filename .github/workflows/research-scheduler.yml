@@ -1,0 +1,32 @@
+name: DIPSAUS Research scheduler
+on:
+  push:
+    paths:
+      - '.github/workflows/research-scheduler.yml'
+  schedule:
+    - cron: '7,17,27,37,47,57 13-22 * * 1-5'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: research-scheduler
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas-market-calendars
+      - run: |
+          python - <<'PY'
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          import pandas_market_calendars as mcal
+          now=datetime.now(ZoneInfo("America/New_York"))
+          cal=mcal.get_calendar("NYSE").schedule(start_date=now.date(),end_date=now.date())
+          print("SCHEDULER_VERIFICATION",now.isoformat(),cal.to_string())
+          print("PAPER_DISABLED")
+          PY
