@@ -26,6 +26,7 @@ jobs:
       - run: pip install numpy pandas yfinance pandas-market-calendars
       - run: python research_integrated_prospective_ledger.py
       - run: python research_integrated_prospective_monitor.py
+      - run: python research_integrated_prospective_recovery.py
       - run: python research_integrated_prospective_cycle.py
       - run: python research_integrated_prospective_store.py
       - run: python research_integrated_prospective_runner.py
