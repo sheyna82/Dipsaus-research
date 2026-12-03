@@ -17,6 +17,8 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -57,7 +59,7 @@ jobs:
         with:
           script: |
             const path='research/integrated-prospective/verification/persistence-probe.json';
-            const payload=JSON.stringify({synthetic:true,run:context.runId});
+            const payload=JSON.stringify({synthetic:true,run:context.runId,event:context.eventName,observed_at:new Date().toISOString()});
             let sha;
             try {sha=(await github.rest.repos.getContent({...context.repo,path,ref:'main'})).data.sha;}
             catch(e){if(e.status!==404)throw e;}
