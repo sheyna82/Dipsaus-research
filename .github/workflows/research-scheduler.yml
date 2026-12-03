@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - '.github/workflows/research-scheduler.yml'
+      - 'research_integrated_prospective_*.py'
   schedule:
     - cron: '7,17,27,37,47,57 13-22 * * 1-5'
   workflow_dispatch:
@@ -23,6 +24,8 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install numpy pandas yfinance pandas-market-calendars
+      - run: python research_integrated_prospective_ledger.py
+      - run: python research_integrated_prospective_monitor.py
       - run: python research_integrated_prospective_cycle.py
       - run: python research_integrated_prospective_store.py
       - run: python research_integrated_prospective_runner.py
