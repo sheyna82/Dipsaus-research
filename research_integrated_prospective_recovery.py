@@ -37,3 +37,16 @@ def revalidate(row,review_quote,fill_quote,fx,review_fx=None):
     row.setdefault("revalidations",[]).append(dict(quotes=q,fx=fx,review_fx=review_fx,review=a,fill=b,eligible=eligible))
     if eligible:row["status"]="RECOVERED_ELIGIBLE"
     return eligible
+
+def selftest():
+    import pandas as pd
+    row=dict(symbol="TEST",status="WATCH_PENDING",rejected_at="2026-12-07T10:00:00-05:00",target=110,invalid=98)
+    bars=pd.DataFrame(dict(Low=[94,95,96,97],High=[98,99,100,103],Close=[97,98,99,102]),index=pd.to_datetime(["2026-12-03","2026-12-04","2026-12-07","2026-12-08"]))
+    assert review(row,bars,"2026-12-08T16:30:00-05:00")=="RECOVERY_WATCH"
+    a=dict(symbol="TEST",price=100,bar_start="2026-12-09T09:35:00-05:00",bar_end="2026-12-09T09:36:00-05:00",observed_at="2026-12-09T09:36:10-05:00")
+    b=dict(a,bar_start="2026-12-09T09:37:00-05:00",bar_end="2026-12-09T09:38:00-05:00",observed_at="2026-12-09T09:38:10-05:00")
+    assert revalidate(row,a,b,1.08,1.07)
+    assert row["status"]=="RECOVERED_ELIGIBLE"
+    assert row["revalidations"][0]["review_fx"]==1.07
+    print("RECOVERY_SYNTHETIC_PASS")
+if __name__=="__main__":selftest()
