@@ -62,10 +62,11 @@ def main():
             if row["status"]!="RECOVERY_WATCH":continue
             def recover():
                 q=quote(row["symbol"])
+                fx=fx_quote()
                 old=row.get("recovery_review")
                 if old is None or (datetime.fromisoformat(q["observed_at"])-datetime.fromisoformat(old["observed_at"])).total_seconds()>900:
-                    row["recovery_review"]=q;return
-                revalidate(row,old,q,fx_quote()["rate"])
+                    row["recovery_review"]=q;row["recovery_review_fx"]=fx;return
+                revalidate(row,old,q,fx["rate"],row["recovery_review_fx"]["rate"])
             attempt(row["id"],recover)
     elif now>=bounds[1]:
         day=str(now.date())
