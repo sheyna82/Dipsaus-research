@@ -1,0 +1,45 @@
+name: Cooperative transport verification
+on:
+  push:
+    paths:
+      - '.github/workflows/cooperative-transport-probe.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  transport:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const assert=require('node:assert/strict');
+            const fields=['schema','synthetic','event_id','observed_at','value'];
+            function validate(x){
+              assert.deepEqual(Object.keys(x).sort(),[...fields].sort());
+              assert.equal(x.schema,1);
+              assert.equal(x.synthetic,true);
+              assert.match(x.event_id,/^probe-[0-9]+-[0-9]+$/);
+              assert.ok(Number.isFinite(Date.parse(x.observed_at)));
+              assert.equal(x.value,'TRANSPORT_TEST_ONLY');
+              return x;
+            }
+            const run=await github.rest.actions.getWorkflowRun({...context.repo,run_id:context.runId});
+            const x={schema:1,synthetic:true,event_id:'probe-'+context.runId+'-'+run.data.run_attempt,observed_at:new Date().toISOString(),value:'TRANSPORT_TEST_ONLY'};
+            assert.throws(()=>validate({...x,private_field:'synthetic forbidden field'}));
+            assert.throws(()=>validate({...x,synthetic:false}));
+            assert.throws(()=>validate({...x,value:'unexpected'}));
+            const payload=JSON.stringify(validate(x));
+            const path='research/cooperative/verification/transport/'+x.event_id+'.json';
+            const written=await github.rest.repos.createOrUpdateFileContents({...context.repo,path,branch:'main',message:'Record synthetic transport probe',content:Buffer.from(payload).toString('base64')});
+            for(let i=0;i<6;i++){
+              try{
+                const read=await github.rest.repos.getContent({...context.repo,path,ref:written.data.commit.sha});
+                const received=Buffer.from(read.data.content,'base64').toString();
+                assert.equal(received,payload);
+                assert.deepEqual(validate(JSON.parse(received)),x);
+                core.info('SYNTHETIC_TRANSPORT_PASS');
+                return;
+              }catch(e){if(e.status!==404||i===5)throw e;await new Promise(resolve=>setTimeout(resolve,2000*(i+1)));}
+            }
