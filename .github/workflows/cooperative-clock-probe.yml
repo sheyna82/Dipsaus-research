@@ -1,0 +1,34 @@
+name: Cooperative clock verification
+on:
+  schedule:
+    - cron: '11,26,41,56 13-22 * * 1-5'
+  push:
+    paths:
+      - '.github/workflows/cooperative-clock-probe.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: cooperative-clock-probe
+  cancel-in-progress: false
+jobs:
+  clock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const event=context.eventName;
+            const run=await github.rest.actions.getWorkflowRun({...context.repo,run_id:context.runId});
+            const payload=JSON.stringify({schema:1,synthetic:true,event,run_id:context.runId,attempt:run.data.run_attempt,created_at:run.data.created_at,run_started_at:run.data.run_started_at,observed_at:new Date().toISOString(),schedule:context.payload.schedule||null});
+            const path='research/cooperative/verification/clock/'+context.runId+'-'+run.data.run_attempt+'.json';
+            const written=await github.rest.repos.createOrUpdateFileContents({...context.repo,path,branch:'main',message:'Record isolated clock verification',content:Buffer.from(payload).toString('base64')});
+            for(let i=0;i<6;i++){
+              try{
+                const read=await github.rest.repos.getContent({...context.repo,path,ref:written.data.commit.sha});
+                if(Buffer.from(read.data.content,'base64').toString()!==payload)throw Error('Readback mismatch');
+                core.info('CLOCK_PERSISTENCE_PASS '+event);
+                return;
+              }catch(e){if(e.status!==404||i===5)throw e;await new Promise(resolve=>setTimeout(resolve,2000*(i+1)));}
+            }
