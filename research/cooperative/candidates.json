@@ -1,0 +1,56 @@
+[
+  {
+    "instrument": {
+      "symbol": "NVDA",
+      "venue": "XNAS"
+    },
+    "currency": "USD",
+    "source": [
+      "public_observation"
+    ],
+    "observed_at": "2026-12-04T21:00:00Z",
+    "price": 138.81,
+    "reason": "Intraday rebound from 136.51 despite -7.81% day; unconfirmed recovery; source https://alphatradernews.com/2026/12/04/stocks-down-tech-down-oil-up-gold-up-bonds-up-nyse-close-market-roundup-20261204/",
+    "levels": {
+      "support": null,
+      "resistance": null
+    },
+    "expires_at": "2026-12-07T14:30:00Z"
+  },
+  {
+    "instrument": {
+      "symbol": "MSFT",
+      "venue": "XNAS"
+    },
+    "currency": "USD",
+    "source": [
+      "public_observation"
+    ],
+    "observed_at": "2026-12-04T21:00:00Z",
+    "price": 450,
+    "reason": "Intraday rebound from 446.13 despite -3.66% day; unconfirmed recovery; source https://alphatradernews.com/2026/12/04/stocks-down-tech-down-oil-up-gold-up-bonds-up-nyse-close-market-roundup-20261204/",
+    "levels": {
+      "support": null,
+      "resistance": null
+    },
+    "expires_at": "2026-12-07T14:30:00Z"
+  },
+  {
+    "instrument": {
+      "symbol": "AMZN",
+      "venue": "XNAS"
+    },
+    "currency": "USD",
+    "source": [
+      "public_observation"
+    ],
+    "observed_at": "2026-12-04T21:00:00Z",
+    "price": 254.52,
+    "reason": "Intraday rebound from 252.33 despite -1.65% day; unconfirmed recovery; source https://alphatradernews.com/2026/12/04/stocks-down-tech-down-oil-up-gold-up-bonds-up-nyse-close-market-roundup-20261204/",
+    "levels": {
+      "support": null,
+      "resistance": null
+    },
+    "expires_at": "2026-12-07T14:30:00Z"
+  }
+]
