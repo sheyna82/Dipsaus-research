@@ -1,0 +1,31 @@
+name: Candidate exchange verification
+on:
+  push:
+    paths:
+      - research_candidate_exchange.py
+      - research/cooperative/candidates.json
+      - .github/workflows/candidate-exchange-test.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python research_candidate_exchange.py
+      - run: |
+          python - <<'PY'
+          import json
+          from datetime import datetime, timezone
+          from research_candidate_exchange import validate, merge
+          rows=json.load(open('research/cooperative/candidates.json'))
+          assert len(rows)==3
+          for row in rows: validate(row)
+          assert len(merge(rows+rows,datetime(2026,12,5,tzinfo=timezone.utc)))==3
+          assert not merge(rows,datetime(2026,12,7,14,30,tzinfo=timezone.utc))
+          print('PUBLIC_OBSERVATION_EXCHANGE_PASS')
+          PY
