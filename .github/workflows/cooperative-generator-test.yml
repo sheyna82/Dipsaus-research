@@ -11,7 +11,10 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+      - run: pip install exchange-calendars
       - run: python3 research_cooperative_generator.py
+        env:
+          COOPERATIVE_DAY: '2026-12-04'
       - run: |
           test "$GITHUB_REF" = refs/heads/research/cooperative-generator-20261206
           git config user.name github-actions
