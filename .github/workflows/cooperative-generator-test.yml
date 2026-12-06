@@ -2,7 +2,7 @@ name: Cooperative generator historical test
 on:
   push:
     branches: [research/cooperative-generator-20261206]
-    paths: ['research_cooperative_generator.py','.github/workflows/cooperative-generator-test.yml']
+    paths: ['research_cooperative_generator.py','.github/workflows/cooperative-generator-test.yml','research/cooperative/live-trigger.json']
 permissions:
   contents: write
 jobs:
@@ -14,11 +14,11 @@ jobs:
       - run: pip install exchange-calendars
       - run: python3 research_cooperative_generator.py
         env:
-          COOPERATIVE_DAY: '2026-12-04'
+          COOPERATIVE_DAY: ${{ github.event.head_commit.message == 'Run isolated cooperative live generator' && 'live' || '2026-12-04' }}
       - run: |
           test "$GITHUB_REF" = refs/heads/research/cooperative-generator-20261206
           git config user.name github-actions
           git config user.email github-actions@github.com
           git add research/cooperative/candidates.json research/cooperative/generation-audit.json
-          git diff --cached --quiet || git commit -m "Persist historical public candidate replay"
+          git commit --allow-empty -m "Persist isolated candidate run $GITHUB_RUN_ID"
           git push origin HEAD:research/cooperative-generator-20261206
