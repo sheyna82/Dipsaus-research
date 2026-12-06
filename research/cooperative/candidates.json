@@ -28,7 +28,7 @@
     ],
     "observed_at": "2026-12-04T21:00:00+00:00",
     "price": 450.0,
-    "reason": "Historical Yahoo 1m recovery: low -4.48% vs prior close, rebound 0.85%; unconfirmed",
+    "reason": "Historical Yahoo 1m recovery: low -4.47% vs prior close, rebound 0.85%; unconfirmed",
     "levels": {
       "support": null,
       "resistance": null
