@@ -8,7 +8,7 @@ DAY='2026-12-04'
 GROUPS={
  'XNAS':('USD','America/New_York','',('NMS','NGM','NCM'),'NVDA MSFT AMZN AMD AAPL META AVGO'),
  'XNYS':('USD','America/New_York','',('NYQ',),'IBM JPM CAT DIS XOM CRM'),
- 'XAMS':('EUR','Europe/Amsterdam','.AS',('AMS',),'ASML ASM ADYEN ING PHIA'),
+ 'XAMS':('EUR','Europe/Amsterdam','.AS',('AMS',),'ASML ASM ADYEN INGA PHIA'),
  'XETR':('EUR','Europe/Berlin','.DE',('GER',),'SAP SIE ALV DTE BAS IFX')}
 def get(ticker):
     url='https://query1.finance.yahoo.com/v8/finance/chart/'+urllib.parse.quote(ticker)+'?range=5d&interval=1m&includePrePost=false'
