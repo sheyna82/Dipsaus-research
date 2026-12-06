@@ -1,10 +1,20 @@
 """Public-only historical replay; no live scheduling or alerts."""
 import json, urllib.request, urllib.parse, math
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
+import os
+import exchange_calendars as xc
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from research_candidate_exchange import validate, merge
-DAY='2026-12-04'
+DAY=os.environ.get('COOPERATIVE_DAY','live')
+CAL={'XNAS':'XNYS','XNYS':'XNYS','XAMS':'XAMS','XETR':'XETR'}
+def window(venue,now,day=DAY):
+    zone=ZoneInfo(GROUPS[venue][1]); cal=xc.get_calendar(CAL[venue]); date=now.astimezone(zone).date().isoformat() if day=='live' else day
+    if not cal.is_session(date): return None
+    op=cal.session_open(date).to_pydatetime(); cl=cal.session_close(date).to_pydatetime()
+    if day=='live' and not op<=now<cl: return None
+    expiry=min(cl,now+timedelta(minutes=15)) if day=='live' else cal.session_open(cal.next_session(date)).to_pydatetime()
+    return date,op,cl,expiry
 GROUPS={
  'XNAS':('USD','America/New_York','',('NMS','NGM','NCM'),'NVDA MSFT AMZN AMD AAPL META AVGO'),
  'XNYS':('USD','America/New_York','',('NYQ',),'IBM JPM CAT DIS XOM CRM'),
@@ -16,6 +26,9 @@ def get(ticker):
     with urllib.request.urlopen(req,timeout=20) as f: return json.load(f)['chart']['result'][0]
 def scan(symbol,venue,config):
     currency,tz,suffix,exchanges,_=config
+    now=datetime.now(timezone.utc); w=window(venue,now)
+    if w is None: return None,dict(symbol=symbol,venue=venue,status='MARKET_CLOSED')
+    day,op,cl,expiry=w
     zone=ZoneInfo(tz); d=get(symbol+suffix); m=d['meta']
     if m.get('symbol')!=symbol+suffix or m.get('currency')!=currency or m.get('exchangeName') not in exchanges: raise ValueError('identity')
     q=d['indicators']['quote'][0]; sessions={}
@@ -24,18 +37,18 @@ def scan(symbol,venue,config):
         h,l,c,v=[q[k][i] for k in ('high','low','close','volume')]
         if all(type(x) in (float,int) and math.isfinite(x) for x in (h,l,c,v)) and min(h,l,c)>0 and v>=0:
             sessions.setdefault(dt.date().isoformat(),[]).append((t,h,l,c,v))
-    prior=[k for k in sessions if k<DAY]
-    if not prior or DAY not in sessions: raise ValueError('missing sessions')
-    prev=sessions[max(prior)][-1][3]; rows=sessions[DAY]
-    if len(rows)<180: raise ValueError('incomplete session')
+    prior=[k for k in sessions if k<day]
+    if not prior or day not in sessions: raise ValueError('missing sessions')
+    prev=sessions[max(prior)][-1][3]; rows=[x for x in sessions[day] if op.timestamp()<=x[0] and x[0]+60<=min(now,cl).timestamp()] if DAY=='live' else sessions[day]
+    if DAY=='live' and (len(rows)<5 or now.timestamp()-rows[-1][0]-60>180): return None,dict(symbol=symbol,venue=venue,status='WAIT_FRESH_BARS')
+    if DAY!='live' and len(rows)<180: raise ValueError('incomplete session')
     low=min(x[2] for x in rows); close=rows[-1][3]
     drop=low/prev-1; rebound=close/low-1
     audit=dict(symbol=symbol,venue=venue,drop=drop,rebound=rebound,previous_close=prev,close=close,bars=len(rows))
     # Broad discovery only, not a confirmed entry.
     if drop>-.01 or rebound<.008: return None,audit
-    observed=datetime.fromisoformat(DAY+'T'+('16:00:00' if currency=='USD' else '17:30:00')).replace(tzinfo=zone).astimezone(timezone.utc)
-    expiry=datetime.fromisoformat('2026-12-07T'+('09:30:00' if currency=='USD' else '09:00:00')).replace(tzinfo=zone).astimezone(timezone.utc)
-    row=validate(dict(instrument=dict(symbol=symbol,venue=venue),currency=currency,source=['research'],observed_at=observed.isoformat(),price=close,reason=f'Historical Yahoo 1m recovery: low {drop:.2%} vs prior close, rebound {rebound:.2%}; unconfirmed',levels=dict(support=None,resistance=None),expires_at=expiry.isoformat()))
+    observed=datetime.fromtimestamp(rows[-1][0]+60,timezone.utc) if DAY=='live' else cl
+    row=validate(dict(instrument=dict(symbol=symbol,venue=venue),currency=currency,source=['research'],observed_at=observed.isoformat(),price=close,reason=f'{"Live" if DAY=="live" else "Historical"} Yahoo 1m recovery: low {drop:.2%} vs prior close, rebound {rebound:.2%}; unconfirmed',levels=dict(support=None,resistance=None),expires_at=expiry.isoformat()))
     return row,audit
 def main():
     rows=[]; audit=[]; errors=[]
@@ -45,10 +58,15 @@ def main():
                 row,a=scan(symbol,venue,config);audit.append(a)
                 if row: rows.append(row)
             except Exception as e: errors.append(dict(symbol=symbol,venue=venue,error=type(e).__name__))
-    rows=merge(rows,datetime.fromisoformat('2026-12-05T00:00:00+00:00'))
+    rows=merge(rows,datetime.now(timezone.utc) if DAY=='live' else datetime.fromisoformat(DAY+'T23:59:59+00:00'))
     p=Path('research/cooperative');p.mkdir(parents=True,exist_ok=True)
     (p/'candidates.json').write_text(json.dumps(rows,indent=2,allow_nan=False))
-    (p/'generation-audit.json').write_text(json.dumps(dict(day=DAY,mode='HISTORICAL_ONLY',scanned=audit,errors=errors,selected=len(rows)),indent=2))
+    (p/'generation-audit.json').write_text(json.dumps(dict(day=DAY,mode='LIVE_RESEARCH' if DAY=='live' else 'HISTORICAL_ONLY',scanned=audit,errors=errors,selected=len(rows)),indent=2))
     print('SCANNED',len(audit),'SELECTED',len(rows),'ERRORS',errors)
     assert not errors and len(audit)==sum(len(c[-1].split()) for c in GROUPS.values())
-if __name__=='__main__': main()
+if __name__=='__main__':
+    assert window('XAMS',datetime.fromisoformat('2026-12-07T08:10:00+00:00'),'live') is not None
+    assert window('XNAS',datetime.fromisoformat('2026-12-07T08:10:00+00:00'),'live') is None
+    assert window('XETR',datetime.fromisoformat('2026-12-06T08:10:00+00:00'),'live') is None
+    assert window('XNAS',datetime.now(timezone.utc),'2026-12-24')[2].hour==18
+    main()
