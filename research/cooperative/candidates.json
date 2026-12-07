@@ -1,114 +1,6 @@
 [
   {
     "instrument": {
-      "symbol": "NVDA",
-      "venue": "XNAS"
-    },
-    "currency": "USD",
-    "source": [
-      "research"
-    ],
-    "observed_at": "2026-12-04T21:00:00+00:00",
-    "price": 138.80999755859375,
-    "reason": "Historical Yahoo 1m recovery: low -9.28% vs prior close, rebound 1.68%; unconfirmed",
-    "levels": {
-      "support": null,
-      "resistance": null
-    },
-    "expires_at": "2026-12-07T14:30:00+00:00"
-  },
-  {
-    "instrument": {
-      "symbol": "MSFT",
-      "venue": "XNAS"
-    },
-    "currency": "USD",
-    "source": [
-      "research"
-    ],
-    "observed_at": "2026-12-04T21:00:00+00:00",
-    "price": 450.0,
-    "reason": "Historical Yahoo 1m recovery: low -4.47% vs prior close, rebound 0.85%; unconfirmed",
-    "levels": {
-      "support": null,
-      "resistance": null
-    },
-    "expires_at": "2026-12-07T14:30:00+00:00"
-  },
-  {
-    "instrument": {
-      "symbol": "AMZN",
-      "venue": "XNAS"
-    },
-    "currency": "USD",
-    "source": [
-      "research"
-    ],
-    "observed_at": "2026-12-04T21:00:00+00:00",
-    "price": 254.52000427246094,
-    "reason": "Historical Yahoo 1m recovery: low -2.48% vs prior close, rebound 0.87%; unconfirmed",
-    "levels": {
-      "support": null,
-      "resistance": null
-    },
-    "expires_at": "2026-12-07T14:30:00+00:00"
-  },
-  {
-    "instrument": {
-      "symbol": "AMD",
-      "venue": "XNAS"
-    },
-    "currency": "USD",
-    "source": [
-      "research"
-    ],
-    "observed_at": "2026-12-04T21:00:00+00:00",
-    "price": 451.1400146484375,
-    "reason": "Historical Yahoo 1m recovery: low -9.98% vs prior close, rebound 2.22%; unconfirmed",
-    "levels": {
-      "support": null,
-      "resistance": null
-    },
-    "expires_at": "2026-12-07T14:30:00+00:00"
-  },
-  {
-    "instrument": {
-      "symbol": "AVGO",
-      "venue": "XNAS"
-    },
-    "currency": "USD",
-    "source": [
-      "research"
-    ],
-    "observed_at": "2026-12-04T21:00:00+00:00",
-    "price": 317.17999267578125,
-    "reason": "Historical Yahoo 1m recovery: low -9.09% vs prior close, rebound 1.40%; unconfirmed",
-    "levels": {
-      "support": null,
-      "resistance": null
-    },
-    "expires_at": "2026-12-07T14:30:00+00:00"
-  },
-  {
-    "instrument": {
-      "symbol": "CAT",
-      "venue": "XNYS"
-    },
-    "currency": "USD",
-    "source": [
-      "research"
-    ],
-    "observed_at": "2026-12-04T21:00:00+00:00",
-    "price": 586.4400024414062,
-    "reason": "Historical Yahoo 1m recovery: low -2.52% vs prior close, rebound 0.92%; unconfirmed",
-    "levels": {
-      "support": null,
-      "resistance": null
-    },
-    "expires_at": "2026-12-07T14:30:00+00:00"
-  },
-  {
-    "instrument": {
       "symbol": "ASML",
       "venue": "XAMS"
     },
@@ -116,14 +8,14 @@
     "source": [
       "research"
     ],
-    "observed_at": "2026-12-04T16:30:00+00:00",
-    "price": 1233.800048828125,
-    "reason": "Historical Yahoo 1m recovery: low -5.30% vs prior close, rebound 3.09%; unconfirmed",
+    "observed_at": "2026-12-07T09:39:13+00:00",
+    "price": 1227.5999755859375,
+    "reason": "Live Yahoo 1m delayed research data; recovery: low -1.59% vs prior close, rebound 1.10%; unconfirmed",
     "levels": {
       "support": null,
       "resistance": null
     },
-    "expires_at": "2026-12-07T08:00:00+00:00"
+    "expires_at": "2026-12-07T10:08:15.488777+00:00"
   },
   {
     "instrument": {
@@ -134,14 +26,14 @@
     "source": [
       "research"
     ],
-    "observed_at": "2026-12-04T16:30:00+00:00",
-    "price": 631.2000122070312,
-    "reason": "Historical Yahoo 1m recovery: low -5.89% vs prior close, rebound 1.28%; unconfirmed",
+    "observed_at": "2026-12-07T09:39:04+00:00",
+    "price": 627.5999755859375,
+    "reason": "Live Yahoo 1m delayed research data; recovery: low -2.09% vs prior close, rebound 1.55%; unconfirmed",
     "levels": {
       "support": null,
       "resistance": null
     },
-    "expires_at": "2026-12-07T08:00:00+00:00"
+    "expires_at": "2026-12-07T10:08:15.652616+00:00"
   },
   {
     "instrument": {
@@ -152,14 +44,14 @@
     "source": [
       "research"
     ],
-    "observed_at": "2026-12-04T16:30:00+00:00",
-    "price": 844.4000244140625,
-    "reason": "Historical Yahoo 1m recovery: low -1.54% vs prior close, rebound 2.17%; unconfirmed",
+    "observed_at": "2026-12-07T09:39:06+00:00",
+    "price": 843.4000244140625,
+    "reason": "Live Yahoo 1m delayed research data; recovery: low -1.40% vs prior close, rebound 1.30%; unconfirmed",
     "levels": {
       "support": null,
       "resistance": null
     },
-    "expires_at": "2026-12-07T08:00:00+00:00"
+    "expires_at": "2026-12-07T10:08:15.749626+00:00"
   },
   {
     "instrument": {
@@ -170,31 +62,13 @@
     "source": [
       "research"
     ],
-    "observed_at": "2026-12-04T16:30:00+00:00",
-    "price": 267.67498779296875,
-    "reason": "Historical Yahoo 1m recovery: low -2.61% vs prior close, rebound 1.78%; unconfirmed",
+    "observed_at": "2026-12-07T09:39:13+00:00",
+    "price": 267.70001220703125,
+    "reason": "Live Yahoo 1m delayed research data; recovery: low -1.13% vs prior close, rebound 1.15%; unconfirmed",
     "levels": {
       "support": null,
       "resistance": null
     },
-    "expires_at": "2026-12-07T08:00:00+00:00"
-  },
-  {
-    "instrument": {
-      "symbol": "IFX",
-      "venue": "XETR"
-    },
-    "currency": "EUR",
-    "source": [
-      "research"
-    ],
-    "observed_at": "2026-12-04T16:30:00+00:00",
-    "price": 46.834999084472656,
-    "reason": "Historical Yahoo 1m recovery: low -5.27% vs prior close, rebound 3.16%; unconfirmed",
-    "levels": {
-      "support": null,
-      "resistance": null
-    },
-    "expires_at": "2026-12-07T08:00:00+00:00"
+    "expires_at": "2026-12-07T10:08:16.136316+00:00"
   }
 ]
