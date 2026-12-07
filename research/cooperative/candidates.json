@@ -1,78 +1,6 @@
 [
   {
     "instrument": {
-      "symbol": "ASML",
-      "venue": "XAMS"
-    },
-    "currency": "EUR",
-    "source": [
-      "research"
-    ],
-    "observed_at": "2026-12-07T11:49:56+00:00",
-    "price": 1231.4000244140625,
-    "reason": "Live Yahoo 1m delayed research data; recovery: low -1.59% vs prior close, rebound 1.42%; unconfirmed",
-    "levels": {
-      "support": null,
-      "resistance": null
-    },
-    "expires_at": "2026-12-07T12:19:01.468588+00:00"
-  },
-  {
-    "instrument": {
-      "symbol": "ASM",
-      "venue": "XAMS"
-    },
-    "currency": "EUR",
-    "source": [
-      "research"
-    ],
-    "observed_at": "2026-12-07T11:49:51+00:00",
-    "price": 626.7999877929688,
-    "reason": "Live Yahoo 1m delayed research data; recovery: low -2.09% vs prior close, rebound 1.42%; unconfirmed",
-    "levels": {
-      "support": null,
-      "resistance": null
-    },
-    "expires_at": "2026-12-07T12:19:01.631590+00:00"
-  },
-  {
-    "instrument": {
-      "symbol": "ADYEN",
-      "venue": "XAMS"
-    },
-    "currency": "EUR",
-    "source": [
-      "research"
-    ],
-    "observed_at": "2026-12-07T11:49:40+00:00",
-    "price": 841.2999877929688,
-    "reason": "Live Yahoo 1m delayed research data; recovery: low -1.40% vs prior close, rebound 1.04%; unconfirmed",
-    "levels": {
-      "support": null,
-      "resistance": null
-    },
-    "expires_at": "2026-12-07T12:19:01.830037+00:00"
-  },
-  {
-    "instrument": {
-      "symbol": "SIE",
-      "venue": "XETR"
-    },
-    "currency": "EUR",
-    "source": [
-      "research"
-    ],
-    "observed_at": "2026-12-07T11:49:53+00:00",
-    "price": 267.1000061035156,
-    "reason": "Live Yahoo 1m delayed research data; recovery: low -1.13% vs prior close, rebound 0.93%; unconfirmed",
-    "levels": {
-      "support": null,
-      "resistance": null
-    },
-    "expires_at": "2026-12-07T12:19:02.603652+00:00"
-  },
-  {
-    "instrument": {
       "symbol": "DTE",
       "venue": "XETR"
     },
@@ -80,13 +8,13 @@
     "source": [
       "research"
     ],
-    "observed_at": "2026-12-07T11:49:50+00:00",
-    "price": 27.270000457763672,
-    "reason": "Live Yahoo 1m delayed research data; recovery: low -1.89% vs prior close, rebound 1.00%; unconfirmed",
+    "observed_at": "2026-12-07T12:50:05+00:00",
+    "price": 27.31999969482422,
+    "reason": "Live Yahoo 1m delayed research data; recovery: low -1.89% vs prior close, rebound 1.19%; unconfirmed",
     "levels": {
       "support": null,
       "resistance": null
     },
-    "expires_at": "2026-12-07T12:19:02.907940+00:00"
+    "expires_at": "2026-12-07T13:19:26.308360+00:00"
   }
 ]
