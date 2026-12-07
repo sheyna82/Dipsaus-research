@@ -8,14 +8,14 @@
     "source": [
       "research"
     ],
-    "observed_at": "2026-12-07T15:29:00+00:00",
-    "price": 130.19000244140625,
-    "reason": "Live Yahoo 1m recovery: low -8.72% vs prior close, rebound 2.88%; unconfirmed",
+    "observed_at": "2026-12-07T15:45:00+00:00",
+    "price": 130.95010375976562,
+    "reason": "Live Yahoo 1m recovery: low -8.72% vs prior close, rebound 3.49%; unconfirmed",
     "levels": {
       "support": null,
       "resistance": null
     },
-    "expires_at": "2026-12-07T15:44:02.346403+00:00"
+    "expires_at": "2026-12-07T16:00:15.286768+00:00"
   },
   {
     "instrument": {
@@ -26,14 +26,14 @@
     "source": [
       "research"
     ],
-    "observed_at": "2026-12-07T15:29:00+00:00",
-    "price": 428.1300048828125,
-    "reason": "Live Yahoo 1m recovery: low -7.30% vs prior close, rebound 2.49%; unconfirmed",
+    "observed_at": "2026-12-07T15:45:00+00:00",
+    "price": 429.4200134277344,
+    "reason": "Live Yahoo 1m recovery: low -7.30% vs prior close, rebound 2.80%; unconfirmed",
     "levels": {
       "support": null,
       "resistance": null
     },
-    "expires_at": "2026-12-07T15:44:02.776953+00:00"
+    "expires_at": "2026-12-07T16:00:16.161713+00:00"
   },
   {
     "instrument": {
@@ -44,32 +44,14 @@
     "source": [
       "research"
     ],
-    "observed_at": "2026-12-07T15:29:00+00:00",
-    "price": 309.5350036621094,
-    "reason": "Live Yahoo 1m recovery: low -5.10% vs prior close, rebound 2.92%; unconfirmed",
+    "observed_at": "2026-12-07T15:45:00+00:00",
+    "price": 309.6300048828125,
+    "reason": "Live Yahoo 1m recovery: low -5.10% vs prior close, rebound 2.95%; unconfirmed",
     "levels": {
       "support": null,
       "resistance": null
     },
-    "expires_at": "2026-12-07T15:44:03.240583+00:00"
-  },
-  {
-    "instrument": {
-      "symbol": "CAT",
-      "venue": "XNYS"
-    },
-    "currency": "USD",
-    "source": [
-      "research"
-    ],
-    "observed_at": "2026-12-07T15:28:00+00:00",
-    "price": 568.8200073242188,
-    "reason": "Live Yahoo 1m recovery: low -4.00% vs prior close, rebound 1.02%; unconfirmed",
-    "levels": {
-      "support": null,
-      "resistance": null
-    },
-    "expires_at": "2026-12-07T15:44:03.674421+00:00"
+    "expires_at": "2026-12-07T16:00:17.077577+00:00"
   },
   {
     "instrument": {
@@ -80,14 +62,14 @@
     "source": [
       "research"
     ],
-    "observed_at": "2026-12-07T15:15:01+00:00",
-    "price": 1218.800048828125,
-    "reason": "Live Yahoo 1m delayed research data; recovery: low -2.61% vs prior close, rebound 1.43%; unconfirmed",
+    "observed_at": "2026-12-07T15:31:18+00:00",
+    "price": 1224.5999755859375,
+    "reason": "Live Yahoo 1m delayed research data; recovery: low -2.61% vs prior close, rebound 1.91%; unconfirmed",
     "levels": {
       "support": null,
       "resistance": null
     },
-    "expires_at": "2026-12-07T15:44:04.312703+00:00"
+    "expires_at": "2026-12-07T16:00:19.306165+00:00"
   },
   {
     "instrument": {
@@ -98,14 +80,14 @@
     "source": [
       "research"
     ],
-    "observed_at": "2026-12-07T15:14:57+00:00",
-    "price": 618.5999755859375,
-    "reason": "Live Yahoo 1m delayed research data; recovery: low -3.23% vs prior close, rebound 1.28%; unconfirmed",
+    "observed_at": "2026-12-07T15:31:18+00:00",
+    "price": 618.7999877929688,
+    "reason": "Live Yahoo 1m delayed research data; recovery: low -3.23% vs prior close, rebound 1.31%; unconfirmed",
     "levels": {
       "support": null,
       "resistance": null
     },
-    "expires_at": "2026-12-07T15:44:04.588997+00:00"
+    "expires_at": "2026-12-07T16:00:19.610088+00:00"
   },
   {
     "instrument": {
@@ -116,14 +98,14 @@
     "source": [
       "research"
     ],
-    "observed_at": "2026-12-07T15:14:59+00:00",
-    "price": 849.2000122070312,
-    "reason": "Live Yahoo 1m delayed research data; recovery: low -1.40% vs prior close, rebound 1.99%; unconfirmed",
+    "observed_at": "2026-12-07T15:31:18+00:00",
+    "price": 847.5999755859375,
+    "reason": "Live Yahoo 1m delayed research data; recovery: low -1.40% vs prior close, rebound 1.80%; unconfirmed",
     "levels": {
       "support": null,
       "resistance": null
     },
-    "expires_at": "2026-12-07T15:44:04.770019+00:00"
+    "expires_at": "2026-12-07T16:00:19.922668+00:00"
   },
   {
     "instrument": {
@@ -134,14 +116,14 @@
     "source": [
       "research"
     ],
-    "observed_at": "2026-12-07T15:15:02+00:00",
-    "price": 27.6299991607666,
-    "reason": "Live Yahoo 1m delayed research data; recovery: low -1.89% vs prior close, rebound 2.33%; unconfirmed",
+    "observed_at": "2026-12-07T15:31:18+00:00",
+    "price": 27.639999389648438,
+    "reason": "Live Yahoo 1m delayed research data; recovery: low -1.89% vs prior close, rebound 2.37%; unconfirmed",
     "levels": {
       "support": null,
       "resistance": null
     },
-    "expires_at": "2026-12-07T15:44:05.710250+00:00"
+    "expires_at": "2026-12-07T16:00:21.733999+00:00"
   },
   {
     "instrument": {
@@ -152,13 +134,13 @@
     "source": [
       "research"
     ],
-    "observed_at": "2026-12-07T15:15:05+00:00",
-    "price": 45.28499984741211,
-    "reason": "Live Yahoo 1m delayed research data; recovery: low -4.42% vs prior close, rebound 1.16%; unconfirmed",
+    "observed_at": "2026-12-07T15:31:22+00:00",
+    "price": 45.15999984741211,
+    "reason": "Live Yahoo 1m delayed research data; recovery: low -4.42% vs prior close, rebound 0.88%; unconfirmed",
     "levels": {
       "support": null,
       "resistance": null
     },
-    "expires_at": "2026-12-07T15:44:06.037379+00:00"
+    "expires_at": "2026-12-07T16:00:22.297750+00:00"
   }
 ]
