@@ -38,9 +38,19 @@ def scan(symbol,venue,config):
         if all(type(x) in (float,int) and math.isfinite(x) for x in (h,l,c,v)) and min(h,l,c)>0 and v>=0:
             sessions.setdefault(dt.date().isoformat(),[]).append((t,h,l,c,v))
     prior=[k for k in sessions if k<day]
+    today=sorted(sessions.get(day,[]))
+    rows=[x for x in today if op.timestamp()<=x[0] and x[0]+60<=min(now,cl).timestamp()] if DAY=='live' else today
+    if DAY=='live':
+        last=today[-1][0] if today else None
+        last_closed=rows[-1][0] if rows else None
+        reasons=[]
+        if not prior or day not in sessions: reasons.append('missing sessions')
+        if len(rows)<5: reasons.append('insufficient closed bars')
+        if last_closed is not None and now.timestamp()-last_closed-60>180: reasons.append('stale closed bar')
+        if reasons:
+            return None,dict(symbol=symbol,venue=venue,status='WAIT_FRESH_BARS',reason='; '.join(reasons),interval='1m',minimum_bars=5,max_closed_bar_age_minutes=3,today_bars=len(today),today_raw_bars=sum(datetime.fromtimestamp(t,zone).date().isoformat()==day for t in d['timestamp']),closed_bars=len(rows),last_bar_timestamp=datetime.fromtimestamp(last,timezone.utc).isoformat() if last is not None else None,last_bar_age_minutes=round((now.timestamp()-last)/60,3) if last is not None else None,last_closed_bar_timestamp=datetime.fromtimestamp(last_closed+60,timezone.utc).isoformat() if last_closed is not None else None,last_closed_bar_age_minutes=round((now.timestamp()-last_closed-60)/60,3) if last_closed is not None else None)
     if not prior or day not in sessions: raise ValueError('missing sessions')
-    prev=sessions[max(prior)][-1][3]; rows=[x for x in sessions[day] if op.timestamp()<=x[0] and x[0]+60<=min(now,cl).timestamp()] if DAY=='live' else sessions[day]
-    if DAY=='live' and (len(rows)<5 or now.timestamp()-rows[-1][0]-60>180): return None,dict(symbol=symbol,venue=venue,status='WAIT_FRESH_BARS')
+    prev=sessions[max(prior)][-1][3]
     if DAY!='live' and len(rows)<180: raise ValueError('incomplete session')
     low=min(x[2] for x in rows); close=rows[-1][3]
     drop=low/prev-1; rebound=close/low-1
@@ -57,7 +67,7 @@ def main():
             try:
                 row,a=scan(symbol,venue,config);audit.append(a)
                 if row: rows.append(row)
-            except Exception as e: errors.append(dict(symbol=symbol,venue=venue,error=type(e).__name__))
+            except Exception as e: errors.append(dict(symbol=symbol,venue=venue,error=type(e).__name__,message=str(e)))
     rows=merge(rows,datetime.now(timezone.utc) if DAY=='live' else datetime.fromisoformat(DAY+'T23:59:59+00:00'))
     p=Path('research/cooperative');p.mkdir(parents=True,exist_ok=True)
     (p/'candidates.json').write_text(json.dumps(rows,indent=2,allow_nan=False))
