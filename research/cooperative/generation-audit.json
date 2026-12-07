@@ -1,224 +1,128 @@
 {
-  "day": "2026-12-04",
-  "mode": "HISTORICAL_ONLY",
+  "day": "live",
+  "mode": "LIVE_RESEARCH",
   "scanned": [
     {
       "symbol": "NVDA",
       "venue": "XNAS",
-      "drop": -0.0927760124982735,
-      "rebound": 0.01684860555497747,
-      "previous_close": 150.47000122070312,
-      "close": 138.80999755859375,
-      "bars": 391
+      "status": "MARKET_CLOSED"
     },
     {
       "symbol": "MSFT",
       "venue": "XNAS",
-      "drop": -0.044682798702380566,
-      "rebound": 0.0085163327857678,
-      "previous_close": 467.07000732421875,
-      "close": 450.0,
-      "bars": 391
+      "status": "MARKET_CLOSED"
     },
     {
       "symbol": "AMZN",
       "venue": "XNAS",
-      "drop": -0.024773860420702398,
-      "rebound": 0.008679120300853382,
-      "previous_close": 258.739990234375,
-      "close": 254.52000427246094,
-      "bars": 391
+      "status": "MARKET_CLOSED"
     },
     {
       "symbol": "AMD",
       "venue": "XNAS",
-      "drop": -0.09981847802008026,
-      "rebound": 0.022181960823686175,
-      "previous_close": 490.2900085449219,
-      "close": 451.1400146484375,
-      "bars": 391
+      "status": "MARKET_CLOSED"
     },
     {
       "symbol": "AAPL",
       "venue": "XNAS",
-      "drop": -0.007195148095591963,
-      "rebound": 0.004647532908981233,
-      "previous_close": 346.7650146484375,
-      "close": 345.8699951171875,
-      "bars": 391
+      "status": "MARKET_CLOSED"
     },
     {
       "symbol": "META",
       "venue": "XNAS",
-      "drop": -0.00806361249995624,
-      "rebound": 0.005221302813500417,
-      "previous_close": 627.510009765625,
-      "close": 625.7000122070312,
-      "bars": 391
+      "status": "MARKET_CLOSED"
     },
     {
       "symbol": "AVGO",
       "venue": "XNAS",
-      "drop": -0.0908678231539779,
-      "rebound": 0.013985953948478791,
-      "previous_close": 344.07000732421875,
-      "close": 317.17999267578125,
-      "bars": 391
+      "status": "MARKET_CLOSED"
     },
     {
       "symbol": "IBM",
       "venue": "XNYS",
-      "drop": -0.019358151453443773,
-      "rebound": 0.0041186840503246724,
-      "previous_close": 274.82000732421875,
-      "close": 270.6099853515625,
-      "bars": 391
+      "status": "MARKET_CLOSED"
     },
     {
       "symbol": "JPM",
       "venue": "XNYS",
-      "drop": -0.013849747535497281,
-      "rebound": 0.004265422128011398,
-      "previous_close": 320.94500732421875,
-      "close": 317.8500061035156,
-      "bars": 391
+      "status": "MARKET_CLOSED"
     },
     {
       "symbol": "CAT",
       "venue": "XNYS",
-      "drop": -0.02520759223722069,
-      "rebound": 0.009235096496837514,
-      "previous_close": 596.0999755859375,
-      "close": 586.4400024414062,
-      "bars": 391
+      "status": "MARKET_CLOSED"
     },
     {
       "symbol": "DIS",
       "venue": "XNYS",
-      "drop": -0.0022323803921688867,
-      "rebound": 0.003163120487226445,
-      "previous_close": 129.91000366210938,
-      "close": 130.02999877929688,
-      "bars": 391
+      "status": "MARKET_CLOSED"
     },
     {
       "symbol": "XOM",
       "venue": "XNYS",
-      "drop": -0.004183211757589178,
-      "rebound": 0.01005075469211203,
-      "previous_close": 161.36000061035156,
-      "close": 162.3000030517578,
-      "bars": 391
+      "status": "MARKET_CLOSED"
     },
     {
       "symbol": "CRM",
       "venue": "XNYS",
-      "drop": -0.02154066132262855,
-      "rebound": 0.007040255340235113,
-      "previous_close": 182.91000366210938,
-      "close": 180.22999572753906,
-      "bars": 391
+      "status": "MARKET_CLOSED"
     },
     {
       "symbol": "ASML",
       "venue": "XAMS",
-      "drop": -0.05301471547032033,
-      "rebound": 0.03191840709672378,
-      "previous_close": 1263.800048828125,
-      "close": 1235.0,
-      "bars": 511
+      "status": "WAIT_FRESH_BARS"
     },
     {
       "symbol": "ASM",
       "venue": "XAMS",
-      "drop": -0.05889459269264852,
-      "rebound": 0.015725268936152004,
-      "previous_close": 662.2000122070312,
-      "close": 633.0,
-      "bars": 510
+      "status": "WAIT_FRESH_BARS"
     },
     {
       "symbol": "ADYEN",
       "venue": "XAMS",
-      "drop": -0.015368148723926112,
-      "rebound": 0.020931624673888427,
-      "previous_close": 839.4000244140625,
-      "close": 843.7999877929688,
-      "bars": 474
+      "status": "WAIT_FRESH_BARS"
     },
     {
       "symbol": "INGA",
       "venue": "XAMS",
-      "drop": -0.015265777109596756,
-      "rebound": 0.0031004589324858944,
-      "previous_close": 27.84000015258789,
-      "close": 27.5,
-      "bars": 505
+      "status": "WAIT_FRESH_BARS"
     },
     {
       "symbol": "PHIA",
       "venue": "XAMS",
-      "drop": 0.004760200317006857,
-      "rebound": 0.0116617962316381,
-      "previous_close": 27.309999465942383,
-      "close": 27.760000228881836,
-      "bars": 323
+      "status": "WAIT_FRESH_BARS"
     },
     {
       "symbol": "SAP",
       "venue": "XETR",
-      "drop": 0.006978758107562877,
-      "rebound": 0.018552061486135196,
-      "previous_close": 186.27999877929688,
-      "close": 191.05999755859375,
-      "bars": 504
+      "status": "WAIT_FRESH_BARS"
     },
     {
       "symbol": "SIE",
       "venue": "XETR",
-      "drop": -0.02610623259266187,
-      "rebound": 0.018250904155774794,
-      "previous_close": 270.04998779296875,
-      "close": 267.79998779296875,
-      "bars": 498
+      "status": "WAIT_FRESH_BARS"
     },
     {
       "symbol": "ALV",
       "venue": "XETR",
-      "drop": -0.0017238058608610718,
-      "rebound": 0.009065426975379154,
-      "previous_close": 464.1000061035156,
-      "close": 467.5,
-      "bars": 490
+      "status": "WAIT_FRESH_BARS"
     },
     {
       "symbol": "DTE",
       "venue": "XETR",
-      "drop": 0.008471438138781817,
-      "rebound": 0.0014609538624332785,
-      "previous_close": 27.149999618530273,
-      "close": 27.420000076293945,
-      "bars": 466
+      "status": "WAIT_FRESH_BARS"
     },
     {
       "symbol": "BAS",
       "venue": "XETR",
-      "drop": -0.005389544687018355,
-      "rebound": 0.007684717037407696,
-      "previous_close": 51.025001525878906,
-      "close": 51.13999938964844,
-      "bars": 403
+      "status": "WAIT_FRESH_BARS"
     },
     {
       "symbol": "IFX",
       "venue": "XETR",
-      "drop": -0.052686442386608356,
-      "rebound": 0.035903021996350315,
-      "previous_close": 47.92499923706055,
-      "close": 47.029998779296875,
-      "bars": 507
+      "status": "WAIT_FRESH_BARS"
     }
   ],
   "errors": [],
-  "selected": 11
+  "selected": 0
 }
