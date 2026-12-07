@@ -1,6 +1,114 @@
 [
   {
     "instrument": {
+      "symbol": "NVDA",
+      "venue": "XNAS"
+    },
+    "currency": "USD",
+    "source": [
+      "research"
+    ],
+    "observed_at": "2026-12-07T15:09:00+00:00",
+    "price": 130.29510498046875,
+    "reason": "Live Yahoo 1m recovery: low -8.72% vs prior close, rebound 2.97%; unconfirmed",
+    "levels": {
+      "support": null,
+      "resistance": null
+    },
+    "expires_at": "2026-12-07T15:24:49.826264+00:00"
+  },
+  {
+    "instrument": {
+      "symbol": "AMD",
+      "venue": "XNAS"
+    },
+    "currency": "USD",
+    "source": [
+      "research"
+    ],
+    "observed_at": "2026-12-07T15:09:00+00:00",
+    "price": 426.75,
+    "reason": "Live Yahoo 1m recovery: low -7.30% vs prior close, rebound 2.16%; unconfirmed",
+    "levels": {
+      "support": null,
+      "resistance": null
+    },
+    "expires_at": "2026-12-07T15:24:50.113294+00:00"
+  },
+  {
+    "instrument": {
+      "symbol": "AVGO",
+      "venue": "XNAS"
+    },
+    "currency": "USD",
+    "source": [
+      "research"
+    ],
+    "observed_at": "2026-12-07T15:09:00+00:00",
+    "price": 307.7499084472656,
+    "reason": "Live Yahoo 1m recovery: low -5.10% vs prior close, rebound 2.33%; unconfirmed",
+    "levels": {
+      "support": null,
+      "resistance": null
+    },
+    "expires_at": "2026-12-07T15:24:50.439657+00:00"
+  },
+  {
+    "instrument": {
+      "symbol": "ASML",
+      "venue": "XAMS"
+    },
+    "currency": "EUR",
+    "source": [
+      "research"
+    ],
+    "observed_at": "2026-12-07T14:55:50+00:00",
+    "price": 1212.4000244140625,
+    "reason": "Live Yahoo 1m delayed research data; recovery: low -2.61% vs prior close, rebound 0.90%; unconfirmed",
+    "levels": {
+      "support": null,
+      "resistance": null
+    },
+    "expires_at": "2026-12-07T15:24:51.214739+00:00"
+  },
+  {
+    "instrument": {
+      "symbol": "ASM",
+      "venue": "XAMS"
+    },
+    "currency": "EUR",
+    "source": [
+      "research"
+    ],
+    "observed_at": "2026-12-07T14:55:45+00:00",
+    "price": 616.7999877929688,
+    "reason": "Live Yahoo 1m delayed research data; recovery: low -3.23% vs prior close, rebound 0.98%; unconfirmed",
+    "levels": {
+      "support": null,
+      "resistance": null
+    },
+    "expires_at": "2026-12-07T15:24:51.330718+00:00"
+  },
+  {
+    "instrument": {
+      "symbol": "ADYEN",
+      "venue": "XAMS"
+    },
+    "currency": "EUR",
+    "source": [
+      "research"
+    ],
+    "observed_at": "2026-12-07T14:55:48+00:00",
+    "price": 849.2000122070312,
+    "reason": "Live Yahoo 1m delayed research data; recovery: low -1.40% vs prior close, rebound 1.99%; unconfirmed",
+    "levels": {
+      "support": null,
+      "resistance": null
+    },
+    "expires_at": "2026-12-07T15:24:51.434096+00:00"
+  },
+  {
+    "instrument": {
       "symbol": "DTE",
       "venue": "XETR"
     },
@@ -8,13 +116,13 @@
     "source": [
       "research"
     ],
-    "observed_at": "2026-12-07T13:52:59+00:00",
-    "price": 27.34000015258789,
-    "reason": "Live Yahoo 1m delayed research data; recovery: low -1.89% vs prior close, rebound 1.26%; unconfirmed",
+    "observed_at": "2026-12-07T14:55:46+00:00",
+    "price": 27.6299991607666,
+    "reason": "Live Yahoo 1m delayed research data; recovery: low -1.89% vs prior close, rebound 2.33%; unconfirmed",
     "levels": {
       "support": null,
       "resistance": null
     },
-    "expires_at": "2026-12-07T14:22:42.885896+00:00"
+    "expires_at": "2026-12-07T15:24:52.063950+00:00"
   }
 ]
