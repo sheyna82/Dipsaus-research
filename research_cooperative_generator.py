@@ -7,6 +7,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 from research_candidate_exchange import validate, merge
 DAY=os.environ.get('COOPERATIVE_DAY','live')
+MAX_CLOSED_BAR_AGE_MINUTES={'XAMS':18,'XETR':18,'XNAS':3,'XNYS':3}
 CAL={'XNAS':'XNYS','XNYS':'XNYS','XAMS':'XAMS','XETR':'XETR'}
 def window(venue,now,day=DAY):
     zone=ZoneInfo(GROUPS[venue][1]); cal=xc.get_calendar(CAL[venue]); date=now.astimezone(zone).date().isoformat() if day=='live' else day
@@ -40,25 +41,30 @@ def scan(symbol,venue,config):
     prior=[k for k in sessions if k<day]
     today=sorted(sessions.get(day,[]))
     rows=[x for x in today if op.timestamp()<=x[0] and x[0]+60<=min(now,cl).timestamp()] if DAY=='live' else today
+    freshness={}
     if DAY=='live':
+        limit=MAX_CLOSED_BAR_AGE_MINUTES[venue]
         last=today[-1][0] if today else None
         last_closed=rows[-1][0] if rows else None
         reasons=[]
         if not prior or day not in sessions: reasons.append('missing sessions')
         if len(rows)<5: reasons.append('insufficient closed bars')
-        if last_closed is not None and now.timestamp()-last_closed-60>180: reasons.append('stale closed bar')
-        if reasons:
-            return None,dict(symbol=symbol,venue=venue,status='WAIT_FRESH_BARS',reason='; '.join(reasons),interval='1m',minimum_bars=5,max_closed_bar_age_minutes=3,today_bars=len(today),today_raw_bars=sum(datetime.fromtimestamp(t,zone).date().isoformat()==day for t in d['timestamp']),closed_bars=len(rows),last_bar_timestamp=datetime.fromtimestamp(last,timezone.utc).isoformat() if last is not None else None,last_bar_age_minutes=round((now.timestamp()-last)/60,3) if last is not None else None,last_closed_bar_timestamp=datetime.fromtimestamp(last_closed+60,timezone.utc).isoformat() if last_closed is not None else None,last_closed_bar_age_minutes=round((now.timestamp()-last_closed-60)/60,3) if last_closed is not None else None)
+        if last_closed is not None and now.timestamp()-last_closed-60>limit*60: reasons.append('stale closed bar')
+        freshness=dict(interval='1m',minimum_bars=5,max_closed_bar_age_minutes=limit,delayed_research_data=venue in ('XAMS','XETR'),today_bars=len(today),today_raw_bars=sum(datetime.fromtimestamp(t,zone).date().isoformat()==day for t in d['timestamp']),closed_bars=len(rows),last_bar_timestamp=datetime.fromtimestamp(last,timezone.utc).isoformat() if last is not None else None,last_bar_age_minutes=round((now.timestamp()-last)/60,3) if last is not None else None,last_closed_bar_timestamp=datetime.fromtimestamp(last_closed+60,timezone.utc).isoformat() if last_closed is not None else None,last_closed_bar_age_minutes=round((now.timestamp()-last_closed-60)/60,3) if last_closed is not None else None)
+        if reasons: return None,dict(symbol=symbol,venue=venue,status='WAIT_FRESH_BARS',reason='; '.join(reasons),**freshness)
     if not prior or day not in sessions: raise ValueError('missing sessions')
     prev=sessions[max(prior)][-1][3]
     if DAY!='live' and len(rows)<180: raise ValueError('incomplete session')
     low=min(x[2] for x in rows); close=rows[-1][3]
     drop=low/prev-1; rebound=close/low-1
-    audit=dict(symbol=symbol,venue=venue,drop=drop,rebound=rebound,previous_close=prev,close=close,bars=len(rows))
+    audit=dict(symbol=symbol,venue=venue,drop=drop,rebound=rebound,previous_close=prev,close=close,bars=len(rows),**freshness)
     # Broad discovery only, not a confirmed entry.
-    if drop>-.01 or rebound<.008: return None,audit
+    if drop>-.01 or rebound<.008:
+        audit.update(status='REJECTED',reason='; '.join(r for condition,r in ((drop>-.01,'drop below minimum'),(rebound<.008,'rebound below minimum')) if condition))
+        return None,audit
+    audit.update(status='SELECTED',reason='recovery thresholds passed')
     observed=datetime.fromtimestamp(rows[-1][0]+60,timezone.utc) if DAY=='live' else cl
-    row=validate(dict(instrument=dict(symbol=symbol,venue=venue),currency=currency,source=['research'],observed_at=observed.isoformat(),price=close,reason=f'{"Live" if DAY=="live" else "Historical"} Yahoo 1m recovery: low {drop:.2%} vs prior close, rebound {rebound:.2%}; unconfirmed',levels=dict(support=None,resistance=None),expires_at=expiry.isoformat()))
+    row=validate(dict(instrument=dict(symbol=symbol,venue=venue),currency=currency,source=['research'],observed_at=observed.isoformat(),price=close,reason=f'{"Live" if DAY=="live" else "Historical"} Yahoo 1m { "delayed research data; " if DAY=="live" and venue in ("XAMS","XETR") else ""}recovery: low {drop:.2%} vs prior close, rebound {rebound:.2%}; unconfirmed',levels=dict(support=None,resistance=None),expires_at=expiry.isoformat()))
     return row,audit
 def main():
     rows=[]; audit=[]; errors=[]
