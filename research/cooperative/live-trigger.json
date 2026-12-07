@@ -1,1 +1,5 @@
-{"timestamp":"2026-12-07T15:28:47.222Z"}
+{
+  "purpose": "Phase A isolated live event validation",
+  "previous_probe": "47856795104",
+  "reader_commit": "23d7dfde3b1b5a2857b67594b45f3aaae330fc2e"
+}
