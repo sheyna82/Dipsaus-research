@@ -1,0 +1,1 @@
+{"schema":1,"synthetic":true,"event":"schedule","run_id":48942026771,"attempt":1,"created_at":"2026-12-12T06:31:40Z","run_started_at":"2026-12-12T06:31:40Z","observed_at":"2026-12-12T06:31:45.231Z","schedule":"11,26,41,56 13-22 * * 1-5"}
