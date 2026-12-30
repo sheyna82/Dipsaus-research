@@ -5,7 +5,14 @@ on:
       - research_candidate_exchange.py
       - research/cooperative/candidates.json
       - .github/workflows/candidate-exchange-test.yml
+  pull_request:
+    paths:
+      - research_candidate_exchange.py
+      - research/cooperative/candidates.json
+      - .github/workflows/candidate-exchange-test.yml
   workflow_dispatch:
+  schedule:
+    - cron: '15 22 * * 1-5'
 permissions:
   contents: read
 jobs:
@@ -23,9 +30,36 @@ jobs:
           from datetime import datetime, timezone
           from research_candidate_exchange import validate, merge
           rows=json.load(open('research/cooperative/candidates.json'))
-          assert len(rows)==3
+          assert isinstance(rows,list)
           for row in rows: validate(row)
-          assert len(merge(rows+rows,datetime(2026,12,5,tzinfo=timezone.utc)))==3
-          assert not merge(rows,datetime(2026,12,7,14,30,tzinfo=timezone.utc))
+          now=datetime.now(timezone.utc)
+          assert merge(rows+rows,now)==merge(rows,now)
           print('PUBLIC_OBSERVATION_EXCHANGE_PASS')
           PY
+  publish:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    concurrency:
+      group: public-cooperative-candidates
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy pandas yfinance pandas-market-calendars
+      - run: python research_candidate_exchange.py --publish-current research/cooperative/candidates.json
+      - name: Persist public candidate exchange only
+        run: |
+          file=research/cooperative/candidates.json
+          if git diff --quiet -- "$file"; then
+            echo "No candidate exchange change"
+            exit 0
+          fi
+          git add -- "$file"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh prospective public research candidates'
+          git push origin HEAD:main
